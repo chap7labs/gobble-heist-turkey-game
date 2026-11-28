@@ -1,18 +1,18 @@
 [
   {
     "name": "01_hero_kitchen_chase.jpg",
-    "query": "?shot=kitchen_chase&seed=1"
+    "query": "?checkpoint=kitchen_chase&seed=1"
   },
   {
     "name": "02_title_barnyard_stage.jpg",
-    "query": "?shot=title_barnyard&seed=1"
+    "query": "?checkpoint=title_barnyard&seed=1"
   },
   {
-    "name": "03_twilight_barn_glide.jpg",
-    "query": "?shot=twilight_glide&seed=1"
+    "name": "03_end_caught_roasted.jpg",
+    "query": "?checkpoint=caught_kitchen&seed=1"
   },
   {
     "name": "04_end_sanctuary_debrief.jpg",
-    "query": "?shot=sanctuary_debrief&seed=1"
+    "query": "?checkpoint=escaped_sanctuary&seed=1"
   }
 ]
