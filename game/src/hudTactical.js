@@ -19,41 +19,39 @@ export function renderTacticalHud(c, state, hovId, btns) {
   const danger = /CORN|CHAS|LUNG/.test(f.state);
   if (danger) {
     const v = c.createRadialGradient(640, 360, 310, 640, 360, 760);
-    v.addColorStop(0, 'rgba(180,20,30,0)');
-    v.addColorStop(0.65, 'rgba(180,20,30,0.06)');
-    v.addColorStop(1, 'rgba(170,14,24,0.3)');
+    for (const [o, a] of [[0, 0], [0.65, 0.06], [1, 0.3]]) v.addColorStop(o, `rgba(180,20,30,${a})`);
     c.fillStyle = v;
     c.fillRect(0, 0, 1280, 720);
   }
 
-  B(18, 14, 278, 188, 14, BG, BDR, 1.2, 1);
-  T('SCORE', 34, 22, MUT, 10, 800);
-  T(fmt(state.score), 34, 34, WH, 27, 900);
-  P(228, 24, 52, 24, 12, combo > 1 ? 'rgba(247,201,72,0.24)' : `${PS}0.16)`, combo > 1 ? GLD : BDR, `x${combo}`, combo > 1 ? GLD : MUT, 13);
+  B(18, 12, 276, 166, 14, BG, BDR, 1.2, 1);
+  T('SCORE', 34, 18, MUT, 10, 800);
+  T(fmt(state.score), 34, 29, WH, 26, 900);
+  P(226, 20, 52, 24, 12, combo > 1 ? 'rgba(247,201,72,0.24)' : `${PS}0.16)`, combo > 1 ? GLD : BDR, `x${combo}`, combo > 1 ? GLD : MUT, 13);
 
-  for (let i = 0; i < maxL; i++) drawFeather(c, 44 + i * 24, 76, i < lives);
-  T('STAMINA', 122, 68, MUT, 9.5, 800, 'left', 'middle');
-  B(122, 77, 158, 7, 3.5, `${PW}0.14)`);
-  if (stF > 0.01) B(122, 77, max(7, 158 * stF), 7, 3.5, grad(c, 122, 77, 280, 77, [[0, stF < 0.25 ? '#FF6B4A' : '#FFB020'], [1, GLD]]));
+  for (let i = 0; i < maxL; i++) drawFeather(c, 44 + i * 24, 66, i < lives);
+  T('STAMINA', 122, 60, MUT, 9.5, 800, 'left', 'middle');
+  B(122, 68, 156, 7, 3.5, `${PW}0.14)`);
+  if (stF > 0.01) B(122, 68, max(7, 156 * stF), 7, 3.5, grad(c, 122, 68, 278, 68, [[0, stF < 0.25 ? '#FF6B4A' : '#FFB020'], [1, GLD]]));
 
   const sIdx = pz < zs[1] ? 1 : pz < zs[2] ? 2 : pz < zs[3] ? 3 : 4;
   c.fillStyle = `${PS}0.16)`;
-  c.fillRect(34, 94, 246, 1);
-  T(`STAGE ${sIdx}/4 \u00B7 ${STAGES[sIdx - 1]}`, 34, 99, '#FDE047', 15, 900);
+  c.fillRect(34, 82, 244, 1);
+  T(`STAGE ${sIdx}/4 \u00B7 ${STAGES[sIdx - 1]}`, 34, 87, '#FDE047', 14.5, 900);
 
   let nextSet = false;
   GOALS.forEach((lbl, i) => {
     const done = i < 3 ? pz >= zs[i + 1] : pz >= 626 || state.phase === 'ESCAPED';
     const isNext = !done && !nextSet;
     if (isNext) nextSet = true;
-    T(`${done ? '[\u2713]' : '[ ]'} ${lbl}`, 34, 123 + i * 16, done ? '#6EE7B7' : isNext ? CR : `${PS}0.58)`, 11.5, done || isNext ? 800 : 600);
+    T(`${done ? '[\u2713]' : '[ ]'} ${lbl}`, 34, 108 + i * 15, done ? '#6EE7B7' : isNext ? CR : `${PS}0.58)`, 11.5, done || isNext ? 800 : 600);
   });
 
-  B(330, 14, 606, 86, 14, BG, BDR, 1.2, 1);
+  B(330, 12, 606, 76, 14, BG, BDR, 1.2, 1);
   c.fillStyle = `${PW}0.16)`;
-  c.fillRect(368, 28.5, 348, 3);
-  c.fillStyle = grad(c, 368, 30, 716, 30, [[0, GLD], [0.68, '#FF8A3D'], [1, '#38BDF8']]);
-  c.fillRect(368, 28.5, 348 * clamp(z / COURSE_LENGTH, 0, 1), 3);
+  c.fillRect(368, 23.5, 348, 3);
+  c.fillStyle = grad(c, 368, 25, 716, 25, [[0, GLD], [0.68, '#FF8A3D'], [1, '#38BDF8']]);
+  c.fillRect(368, 23.5, 348 * clamp(z / COURSE_LENGTH, 0, 1), 3);
 
   for (let i = 0; i < 4; i++) {
     const nx = 368 + 348 * (i / 3);
@@ -61,40 +59,40 @@ export function renderTacticalHud(c, state, hovId, btns) {
     const act = reached && z < (i < 3 ? zs[i + 1] : COURSE_LENGTH + 10);
     c.save();
     if (act) { c.shadowColor = GLD; c.shadowBlur = 10; }
-    dot(c, nx, 30, act ? 5.5 : 4.2, act ? GLD : reached ? '#F59E0B' : '#574335', act ? '#FFFBEB' : `${PW}0.28)`, 1.2);
+    dot(c, nx, 25, act ? 5.5 : 4.2, act ? GLD : reached ? '#F59E0B' : '#574335', act ? '#FFFBEB' : `${PW}0.28)`, 1.2);
     c.restore();
-    T(STAGES[i], nx, 41, act ? WH : reached ? MUT : `${PS}0.58)`, 11, 800, 'center');
+    T(STAGES[i], nx, 35, act ? WH : reached ? MUT : `${PS}0.58)`, 11, 800, 'center');
   }
 
   const remSec = max(0, ceil(state.countdownSec ?? (120 - (state.time || 0))));
-  P(742, 22, 180, 28, 10, 'rgba(180,32,42,0.34)', '#F59E0B', `DINNER IN ${floor(remSec / 60)}:${String(remSec % 60).padStart(2, '0')}`, '#FFE8A3', 12, 900, 1.3, M);
+  P(742, 17, 180, 26, 10, 'rgba(180,32,42,0.34)', '#F59E0B', `DINNER IN ${floor(remSec / 60)}:${String(remSec % 60).padStart(2, '0')}`, '#FFE8A3', 12, 900, 1.3, M);
 
   let tx = 346;
   const cTier = clamp(combo, 1, 4);
   TIERS.forEach(([lbl, tw], i) => {
     const act = i + 1 === cTier;
     const prev = i + 1 < cTier;
-    const fill = act ? grad(c, tx, 64, tx, 88, [[0, '#FFE47A'], [1, '#E5940F']]) : prev ? 'rgba(247,201,72,0.18)' : `${PW}0.06)`;
-    P(tx, 64, tw, 24, 12, fill, act ? '#FFF6D6' : prev ? BDR : `${PW}0.12)`, lbl, act ? '#1A0F08' : prev ? GLD : `${PS}0.68)`, 10.5, act ? 900 : 800, act ? 1.5 : 1);
+    const fill = act ? grad(c, tx, 55, tx, 77, [[0, '#FFE47A'], [1, '#E5940F']]) : prev ? 'rgba(247,201,72,0.18)' : `${PW}0.06)`;
+    P(tx, 55, tw, 22, 11, fill, act ? '#FFF6D6' : prev ? BDR : `${PW}0.12)`, lbl, act ? '#1A0F08' : prev ? GLD : `${PS}0.68)`, 10.5, act ? 900 : 800, act ? 1.5 : 1);
     tx += tw + 8;
   });
 
-  B(968, 14, 294, 114, 14, BG, BDR, 1.2, 1);
+  B(968, 12, 294, 102, 14, BG, BDR, 1.2, 1);
   const fState = f.intelLabel || F_MAP[f.state] || f.state || 'PATROL';
   const fCol = danger ? '#FF6B78' : f.state === 'SEARCHING' ? '#FBBF24' : '#6EE7B7';
   const gapM = max(0, round(hypot((f.x || 0) - (p.x || 0), (f.z || 0) - pz)));
   const searches = f.searchCount ?? f.searches ?? state.searchCount ?? 0;
   const hState = hd.intelLabel || H_MAP[hd.state] || hd.state || 'SNIFFING';
 
-  T(`FARMER: ${fState}`, 984, 24, fCol, 12.5, 900);
-  T(`SEARCHES: ${searches} \u00B7 GAP ${gapM}m`, 984, 46, CR, 11.5, 700, 'left', 'top', M);
-  T(`HOUND: ${hState}`, 984, 66, MUT, 11.5, 800);
+  T(`FARMER: ${fState}`, 984, 20, fCol, 12.5, 900);
+  T(`SEARCHES: ${searches} \u00B7 GAP ${gapM}m`, 984, 39, CR, 11.5, 700, 'left', 'top', M);
+  T(`HOUND: ${hState}`, 984, 56, MUT, 11.5, 800);
 
   const mHov = hovId === 'mute', m = !!state.muted;
-  btns.push({ id: 'mute', x: 984, y: 88, w: 262, h: 30, action: 'mute' });
-  B(984, 88, 262, 30, 15, m ? (mHov ? 'rgba(153,27,27,0.96)' : 'rgba(127,29,29,0.92)') : (mHov ? 'rgba(10,104,78,0.96)' : 'rgba(6,78,59,0.92)'), m ? '#FCA5A5' : '#34D399', 1.8);
-  drawSpeaker(c, 1020, 103, !m);
-  T(m ? 'SOUND OFF [M]' : 'SOUND ON [M]', 1126, 103.5, m ? '#FEE2E2' : '#ECFDF5', 14.5, 900, 'center', 'middle', F);
+  btns.push({ id: 'mute', x: 984, y: 76, w: 262, h: 28, action: 'mute' });
+  B(984, 76, 262, 28, 14, `rgba(${m ? (mHov ? '153,27,27,0.96' : '127,29,29,0.92') : (mHov ? '10,104,78,0.96' : '6,78,59,0.92')})`, m ? '#FCA5A5' : '#34D399', 1.8);
+  drawSpeaker(c, 1018, 90, !m);
+  T(m ? 'SOUND OFF [M]' : 'SOUND ON [M]', 1126, 90.5, m ? '#FEE2E2' : '#ECFDF5', 14, 900, 'center', 'middle', F);
 
   for (const [key, sw, sh, fill, bdr, lbl, col, sz, fam] of PLAQUES) {
     const anc = A[key];
@@ -105,14 +103,15 @@ export function renderTacticalHud(c, state, hovId, btns) {
   if (co && (co.timer ?? 1) > 0) {
     c.save();
     c.globalAlpha = clamp((co.timer ?? 1) / 0.35, 0, 1);
-    B(968, 140, 294, 42, 12, '#0D182C', GLD, 1.6);
-    T(String(co.text || 'CLOSE SHAVE!'), 984, 161.5, WH, 13, 900, 'left', 'middle');
-    if (co.rewardText) T(String(co.rewardText), 1246, 161.5, GLD, 15, 900, 'right', 'middle', M);
+    B(968, 122, 294, 38, 12, '#0D182C', GLD, 1.6);
+    T(String(co.text || 'CLOSE SHAVE!'), 984, 141.5, WH, 13, 900, 'left', 'middle');
+    if (co.rewardText) T(String(co.rewardText), 1246, 141.5, GLD, 15, 900, 'right', 'middle', M);
     c.restore();
   }
 
   const sp = state.tacticalSplit;
   if (sp?.active) {
+    const activeHov = hovId || state.demoHoverId;
     B(888, 560, 374, 144, 14, 'rgba(20,12,8,0.92)', GLD, 1.2, 1);
     T('KITCHEN SPLIT', 904, 571, '#FDE047', 12.5, 900);
     P(1096, 567, 150, 22, 11, 'rgba(217,119,6,0.34)', '#FBBF24', `LIVE SLOW-MO \u00B7 ${(sp.timer ?? 2.5).toFixed(1)}s`, '#FEF08A', 10.5, 900, 1.4, M);
@@ -120,15 +119,19 @@ export function renderTacticalHud(c, state, hovId, btns) {
       ['choice_1', 598, '[1] OVEN VENT SPRINT', 'Shortcut \u00B7 -40% stam \u00B7 +400'],
       ['choice_2', 648, '[2] HAY BARREL HIDE', 'Break sight \u00B7 Reset farmer search'],
     ].forEach(([id, cy, lbl, sub]) => {
-      const hov = hovId === id;
+      const hov = activeHov === id;
       btns.push({ id, x: 904, y: cy, w: 342, h: 44, action: id });
-      B(904, cy, 342, 44, 10, hov ? HOV_BG : 'rgba(38,22,13,0.92)', hov ? GLD : BDR, hov ? 1.8 : 1.2);
+      c.save();
+      if (hov) { c.shadowColor = '#FDE047'; c.shadowBlur = 12; }
+      B(904, cy, 342, 44, 10, hov ? HOV_BG : 'rgba(38,22,13,0.92)', hov ? '#FDE047' : BDR, hov ? 2.2 : 1.2);
+      c.restore();
       T(lbl, 916, cy + 14, CR, 12, 900, 'left', 'middle');
       T(sub, 916, cy + 31, MUT, 10.5, 700, 'left', 'middle');
+      if (hov) drawCursor(c, 1226, cy + 25);
     });
   }
 
-  B(18, 676, 678, 28, 14, 'rgba(22,13,8,0.86)', BDR, 1.1);
+  B(18, 676, 728, 28, 14, 'rgba(22,13,8,0.86)', BDR, 1.1);
   T(CTRL, 34, 690.5, WH, 12, 900, 'left', 'middle');
 }
 
@@ -228,6 +231,21 @@ function drawSpeaker(c, cx, cy, on) {
   c.restore();
 }
 
+function drawCursor(c, x, y) {
+  c.save();
+  c.translate(x, y);
+  c.beginPath();
+  for (const [px, py] of [[0, 0], [0, 17], [4.5, 13], [8, 20], [10.5, 18.8], [7, 12], [12.5, 12]]) c.lineTo(px, py);
+  c.closePath();
+  c.fillStyle = '#111827';
+  c.strokeStyle = WH;
+  c.lineWidth = 2;
+  c.lineJoin = 'round';
+  c.stroke();
+  c.fill();
+  c.restore();
+}
+
 const { max, min, round, floor, ceil, hypot, PI } = Math;
 export const F = 'Inter,"Segoe UI",system-ui,sans-serif';
 export const M = '"JetBrains Mono","Cascadia Mono",ui-monospace,monospace';
@@ -235,10 +253,10 @@ export const GLD = '#F7C948';
 export const MUT = '#F5E6C8';
 const WH = '#FFFFFF';
 const CR = '#FFF8EB';
-export const BG = 'rgba(24,14,9,0.88)';
+export const BG = 'rgba(24,14,9,0.78)';
 const HOV_BG = 'rgba(72,42,22,0.96)';
 export const BDR = 'rgba(236,178,72,0.44)';
-export const CTRL = 'WASD Move \u00B7 SPACE Jump/Glide \u00B7 SHIFT Dash \u00B7 E Hide \u00B7 F Smoke \u00B7 1/2 Split \u00B7 M Sound';
+export const CTRL = 'WASD Move \u00B7 SPACE Jump/Glide \u00B7 SHIFT Dash \u00B7 E Hide \u00B7 F Smoke \u00B7 1/2 or Click Split \u00B7 M Sound';
 const PS = 'rgba(245,230,200,';
 const PW = 'rgba(255,255,255,';
 const STAGES = ['BARN', 'ORCHARD', 'KITCHEN', 'CREEK'];

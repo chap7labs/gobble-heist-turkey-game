@@ -18,6 +18,7 @@ export function loadPlayableCheckpointState(st, id) {
     time,
     countdownSec: cd,
     caughtBy: cb,
+    demoHoverId: isP ? 'choice_1' : null,
     tacticalSplit: isP ? { active: true, id: 'kitchen_split', title: 'KITCHEN SPLIT \u2014 YOUR CALL', timer: 2.5, resolved: null, cooldown: 0 } : null,
     callout: isP ? { text: 'CLOSE SHAVE!', rewardText: '+450', timer: 1.6, maxTimer: 2 } : null,
     cameraOverride: { eye: cam[0], target: cam[1], fov: cam[2] * PI / 180, zoneBlend: cam[3] },
@@ -102,12 +103,12 @@ const SK = ['NERVOUS', 'NIMBLE', 'SLIPPERY', 'UNROASTABLE'];
 const SHOTS = {
   kitchen_chase: [
     'KITCHEN', [[4, 2.5, 508.8], [-0.65, 1.38, 518.4], 45, 516], ['PLAYING', 18.4, 102, null, 3850, 3, 7, 24, 3],
-    [0.95, 0.42, 513.4, -2.65, 1.02, 1.16, 60, 2.2, false, 3, 0, -0.12, 0.14], [3.05, 515.9, -1.72, 'CORNERING', 1, 0.88, 2, 3, 1.8], [0.45, 517.9, 0.45, 'FLANKING', 0.78, 2.4],
-    [-4.55, 517.4, 2.28, -1], [1.45, 1.88, 515.4, -1.30, 0.98, 0.60],
+    [0.55, 0.42, 513.8, 2.38, 1.05, 1.12, 60, 2.2, false, 3, 0, 0.04, -0.12], [3.25, 516.0, -1.68, 'CORNERING', 1, 0.88, 2, 3, 1.8], [1.15, 518.6, 0.35, 'FLANKING', 0.35, 2.4],
+    [-4.55, 517.4, 2.28, -1], [1.55, 1.96, 515.4, -1.28, 0.98, 0.56],
   ],
   title_barnyard: [
     'BARN', [[0.4, 2.25, 17.6], [-0.15, 1.55, 25.8], 44, 24], ['TITLE', 3.2],
-    [-1.1, 1.24, 22.8, PI + 0.55, 0.45, 1.32, 100, 0.3], [-3.2, 31.5, PI + 0.25, 'PATROL', 0.2, 0.75, 0, 9], [-2.1, 30.2, PI - 0.12, 'SNIFFING', 0.4],
+    [-1.1, 1.24, 22.8, PI - 0.52, 0.72, 1.32, 100, 0.3], [-3.2, 31.5, PI + 0.25, 'PATROL', 0.2, 0.75, 0, 9], [-2.1, 30.2, PI - 0.12, 'SNIFFING', 0.4],
   ],
   caught_kitchen: [
     'KITCHEN', [[3.2, 2.35, 508.8], [0.2, 1.35, 517.5], 46, 516], ['CAUGHT', 22.6, 0, 'FARMER & 450\u00B0F OVEN', 3850, 3, 7, 24, 3],

@@ -10,6 +10,13 @@ import { renderTitleScreen, renderCaughtScreen, renderEscapedScreen, renderPause
 import { createAudioEngine } from './audio.js';
 import { createInputManager } from './input.js';
 import { loadPlayableCheckpointState } from './scenarioStates.js';
+
+export function transitionGamePhase(st, nextPhase) {
+  st.phase = nextPhase;
+  st.mode = nextPhase.toLowerCase();
+  return st.phase;
+}
+
 export function startGobbleHeistGame() {
   const glC = document.getElementById('gl-canvas');
   const hud = document.getElementById('hud-canvas');
@@ -41,7 +48,7 @@ export function startGobbleHeistGame() {
       reset('PLAYING');
       aud.playEvent('gobble');
     } else if (id === 'title') reset('TITLE');
-    else if (id === 'resume' && st.phase === 'PAUSED') st.phase = 'PLAYING';
+    else if (id === 'resume' && st.phase === 'PAUSED') transitionGamePhase(st, 'PLAYING');
     else if (id === 'mute') { aud.setMuted(!aud.isMuted()); st.muted = aud.isMuted(); }
     else if (id.startsWith('choice_') && st.phase === 'PLAYING') resolveTacticalChoice(st, +id[7]);
   }
@@ -65,7 +72,7 @@ export function startGobbleHeistGame() {
       }
       return;
     }
-    if (s.pausePressed) { st.phase = 'PAUSED'; return; }
+    if (s.pausePressed) { transitionGamePhase(st, 'PAUSED'); return; }
     if (s.choice1Pressed) act('choice_1');
     if (s.choice2Pressed) act('choice_2');
 
@@ -116,8 +123,8 @@ export function startGobbleHeistGame() {
   }
 
   window.__GOBBLE_DEBUG__ = {
-    forceEscape() { st.player.z = 626; st.phase = 'ESCAPED'; syncAndEnd(st); draw(); },
-    forceCaught() { st.player.lives = 0; st.phase = 'CAUGHT'; syncAndEnd(st); draw(); },
+    forceEscape() { st.player.z = 626; transitionGamePhase(st, 'ESCAPED'); syncAndEnd(st); draw(); },
+    forceCaught() { st.player.lives = 0; transitionGamePhase(st, 'CAUGHT'); syncAndEnd(st); draw(); },
     startPlay() { reset('PLAYING'); draw(); },
   };
 

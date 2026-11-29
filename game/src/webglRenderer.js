@@ -130,7 +130,7 @@ export function createWebGLRenderer(canvas) {
       if (hi > 0.05) { cull(0); da('ovenFlames', [o.x + sin(ry) * 0.82, 0.92, o.z + cos(ry) * 0.82], 0, ry, 0, (0.52 + hi * 0.78 + sin(t * 17 + o.z) * 0.06) * 1.22); cull(1); }
       if (o.warning || cHi > 0.05) {
         const rng = o.heatRange || 6.8;
-        glw(clamp(0.32 + cHi * 0.54 + sin(t * 9) * 0.07, 0.24, 0.88), 'floorCone', [o.x + sin(ry) * 0.55, 0.02, o.z + cos(ry) * 0.55], ry, rng * tan(o.heatHalfAngle || 0.5) * 1.95, rng);
+        glw(clamp(0.18 + cHi * 0.28 + sin(t * 9) * 0.05, 0.14, 0.46), 'floorCone', [o.x + sin(ry) * 0.55, 0.02, o.z + cos(ry) * 0.55], ry, rng * tan(o.heatHalfAngle || 0.5) * 1.95, rng);
       }
     }
     for (const k of w.knives || []) {
@@ -150,7 +150,7 @@ export function createWebGLRenderer(canvas) {
     }
     if (hd?.active && inV(hd.z, 22)) {
       const sp = hd.sniffPulse ?? (0.5 + 0.5 * sin(t * 5));
-      glw(0.28 + sp * 0.32, 'floorRing', [hd.x, 0.02, hd.z], t * 1.6, 1.4 + sp * 1.45);
+      glw(0.16 + sp * 0.18, 'floorRing', [hd.x, 0.02, hd.z], t * 1.6, 1.15 + sp * 0.85);
     }
 
     renderActorsPass(gl, progs, state, eye, light, dl, vp, inV, drawMesh);

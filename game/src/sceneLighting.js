@@ -22,7 +22,7 @@ export function computeDynamicLights(state, light, player) {
       [0, 2.2, KITCHEN.exitZ],
     ],
     col: [L_OVEN.map((c) => c * (0.78 + heat * 0.42)), L_LANTERN.map((c) => c * (1 + light.twilight * 0.65)), L_DOOR],
-    rad: [best ? (heat > 0.15 ? 11.5 : 8.5) : 0, fOn ? 12 + light.twilight * 8 : 0, 26],
+    rad: [best ? (heat > 0.15 ? 9.2 : 7.0) : 0, fOn ? 12 + light.twilight * 8 : 0, 26],
   };
 }
 
@@ -35,7 +35,7 @@ export function projectWorldAnchors(vp, state) {
   return {
     kitchenMenu: inKit ? proj(vp, 5.9, 2.95, 521.5) : off,
     ovenSign: nOv && nOvD <= 18 ? proj(vp, nOv.x + sin(nOv.ry || 0) * 0.45, 2.65, nOv.z + cos(nOv.ry || 0) * 0.45) : off,
-    knifeTag: nKn && nKnD <= 16 ? proj(vp, (nKn.currX ?? nKn.x) + 0.15, (nKn.currY ?? nKn.y ?? 1.4) + 0.54, nKn.currZ ?? nKn.z) : off,
+    knifeTag: nKn && nKnD <= 16 ? proj(vp, (nKn.currX ?? nKn.x) + 0.25, (nKn.currY ?? nKn.y ?? 1.4) + 0.72, nKn.currZ ?? nKn.z) : off,
     escapeSign: inKit && abs(KITCHEN.exitZ - p.z) <= 45 ? proj(vp, 0, 4.35, KITCHEN.exitZ) : off,
     sanctuarySign: inCrk ? proj(vp, 3.2, 2.25, 560.0) : off,
     turkeyPop: proj(vp, p.x, (p.y || 0) + 1.55, p.z),
@@ -57,7 +57,7 @@ export function computeCameraRig(state, camSm) {
 export const ZONE_LIST = [ZONES.BARN, ZONES.ORCHARD, ZONES.KITCHEN, ZONES.CREEK];
 
 const { abs, sin, cos, max, hypot } = Math, { BARN, KITCHEN, CREEK } = ZONES;
-const L_OVEN = [1.55, 0.72, 0.2], L_LANTERN = [0.76, 0.54, 0.24], L_DOOR = [0.55, 0.89, 1];
+const L_OVEN = [1.22, 0.56, 0.16], L_LANTERN = [0.76, 0.54, 0.24], L_DOOR = [0.55, 0.89, 1];
 const l3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
 function near(list, distFn) {
